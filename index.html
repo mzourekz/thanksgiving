@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Thanksgiving</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Georgia", "Garamond", serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #2d1b0d 0%, #4a2c1a 50%, #d4a574 100%);
+            min-height: 100vh;
+            position: relative;
+            color: #3d2817;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 20%, rgba(255, 200, 100, 0.3) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Falling Leaves */
+        .leaves-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255, 220, 100, 0.8), rgba(255, 200, 50, 0.3));
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-40px) translateX(20px);
+                opacity: 1;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .greeting-text {
+            margin-bottom: 60px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .greeting-text h1 {
+            font-size: 4.5rem;
+            color: #d4a574;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .greeting-text p {
+            font-size: 1.3rem;
+            color: #c99a5f;
+            max-width: 700px;
+            line-height: 1.8;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1.5s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Turkey SVG */
+        .turkey-container {
+            position: relative;
+            margin: 40px 0;
+            perspective: 1000px;
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        svg {
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Steam Animation */
+        .steam {
+            position: absolute;
+            width: 3px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent);
+            border-radius: 50%;
+            animation: steam 3s ease-in infinite;
+            filter: blur(2px);
+        }
+
+        .steam:nth-child(1) {
+            left: 180px;
+            top: 60px;
+            animation-delay: 0s;
+        }
+
+        .steam:nth-child(2) {
+            left: 220px;
+            top: 60px;
+            animation-delay: 0.8s;
+        }
+
+        .steam:nth-child(3) {
+            left: 150px;
+            top: 60px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes steam {
+            0% {
+                transform: translateY(0) scaleX(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80px) scaleX(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Decorations */
+        .decorations {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 30px;
+            animation: fadeIn 2s ease-out 0.8s both;
+        }
+
+        .pumpkin, .candle-group {
+            font-size: 3rem;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+            animation: gentle-bounce 3s ease-in-out infinite;
+        }
+
+        .pumpkin:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .candle-group {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Cornucopia Section */
+        .cornucopia-section {
+            margin-top: 20px;
+            font-size: 2rem;
+            animation: fadeIn 2.2s ease-out 1s both;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(45, 27, 13, 0.6);
+            border-top: 2px solid rgba(212, 165, 116, 0.3);
+            position: relative;
+            z-index: 3;
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            color: #d4a574;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        footer .harvest-icons {
+            font-size: 1.5rem;
+            letter-spacing: 15px;
+            margin-left: 15px;
+            animation: fadeIn 2.5s ease-out 1.2s both;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .greeting-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .greeting-text p {
+                font-size: 1rem;
+            }
+
+            svg {
+                max-width: 280px;
+            }
+
+            .decorations {
+                gap: 30px;
+            }
+
+            .pumpkin, .candle-group {
+                font-size: 2rem;
+            }
+
+            .cornucopia-section {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .greeting-text h1 {
+                font-size: 2rem;
+            }
+
+            .greeting-text p {
+                font-size: 0.95rem;
+                max-width: 90%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            svg {
+                max-width: 220px;
+            }
+
+            .decorations {
+                gap: 20px;
+            }
+
+            .pumpkin, .candle-group {
+                font-size: 1.5rem;
+            }
+
+            .cornucopia-section {
+                font-size: 1.2rem;
+            }
+
+            footer p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Leaves -->
+    <div class="leaves-container" id="leavesContainer"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particlesContainer"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="greeting-text">
+                <h1>Happy Thanksgiving!</h1>
+                <p>May your Thanksgiving be filled with warmth, gratitude, wonderful food, and cherished moments with family and friends. Wishing you happiness, abundance, and many blessings this holiday season.</p>
+            </div>
+
+            <!-- Turkey with Steam -->
+            <div class="turkey-container">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+                
+                <!-- Detailed Turkey SVG -->
+                <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Wooden Table Shadow -->
+                    <ellipse cx="200" cy="320" rx="150" ry="20" fill="rgba(0,0,0,0.2)"/>
+                    
+                    <!-- Wooden Table -->
+                    <rect x="80" y="280" width="240" height="30" fill="#6b4423" rx="3"/>
+                    <rect x="80" y="285" width="240" height="8" fill="#8b5a2b" opacity="0.6"/>
+                    
+                    <!-- Turkey Body (main) -->
+                    <ellipse cx="200" cy="200" rx="70" ry="80" fill="#8b4513"/>
+                    <ellipse cx="200" cy="200" rx="68" ry="78" fill="#a0522d"/>
+                    
+                    <!-- Turkey Breast (lighter) -->
+                    <ellipse cx="200" cy="210" rx="50" ry="60" fill="#cd853f"/>
+                    
+                    <!-- Breast Details -->
+                    <path d="M 170 180 Q 165 200 170 230" stroke="#8b4513" stroke-width="2" fill="none" opacity="0.5"/>
+                    <path d="M 230 180 Q 235 200 230 230" stroke="#8b4513" stroke-width="2" fill="none" opacity="0.5"/>
+                    
+                    <!-- Tail Feathers (elaborate fan) -->
+                    <g id="tailFeathers">
+                        <path d="M 270 200 Q 320 150 350 100" stroke="#8b4513" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M 265 215 Q 335 160 370 90" stroke="#a0522d" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M 275 185 Q 310 140 330 80" stroke="#cd853f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.6"/>
+                        
+                        <path d="M 268 220 Q 345 180 385 110" stroke="#8b4513" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M 272 205 Q 325 155 355 95" stroke="#d2691e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 260 225 Q 320 190 350 130" stroke="#a0522d" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Wing left -->
+                    <ellipse cx="160" cy="210" rx="25" ry="40" fill="#654321" transform="rotate(-25 160 210)"/>
+                    <path d="M 150 190 Q 140 210 145 230" stroke="#8b4513" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    
+                    <!-- Wing right -->
+                    <ellipse cx="240" cy="210" rx="25" ry="40" fill="#654321" transform="rotate(25 240 210)"/>
+                    <path d="M 250 190 Q 260 210 255 230" stroke="#8b4513" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    
+                    <!-- Neck -->
+                    <rect x="195" y="120" width="10" height="80" fill="#8b6f47" rx="5"/>
+                    <path d="M 198 125 Q 195 150 198 170" stroke="#704214" stroke-width="1" fill="none" opacity="0.5"/>
+                    
+                    <!-- Head -->
+                    <circle cx="200" cy="100" r="18" fill="#704214"/>
+                    <circle cx="200" cy="100" r="16" fill="#8b6f47"/>
+                    
+                    <!-- Snood (red flesh under head) -->
+                    <ellipse cx="200" cy="115" rx="8" ry="12" fill="#c41e3a"/>
+                    <path d="M 195 118 Q 200 125 205 118" fill="#8b1428" opacity="0.6"/>
+                    
+                    <!-- Eyes -->
+                    <circle cx="210" cy="97" r="2.5" fill="#2b1810"/>
+                    <circle cx="210" cy="97" r="1.5" fill="#4a4a4a"/>
+                    <circle cx="190" cy="97" r="2.5" fill="#2b1810"/>
+                    <circle cx="190" cy="97" r="1.5" fill="#4a4a4a"/>
+                    
+                    <!-- Beak -->
+                    <polygon points="200,105 215,103 200,110" fill="#d4a574"/>
+                    <polygon points="200,105 215,107 200,110" fill="#b8860b"/>
+                    
+                    <!-- Wattle (red flesh below head) -->
+                    <ellipse cx="200" cy="122" rx="6" ry="8" fill="#c41e3a"/>
+                    
+                    <!-- Legs -->
+                    <line x1="185" y1="270" x2="175" y2="310" stroke="#8b4513" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="215" y1="270" x2="225" y2="310" stroke="#8b4513" stroke-width="6" stroke-linecap="round"/>
+                    
+                    <!-- Feet -->
+                    <line x1="175" y1="310" x2="160" y2="320" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="175" y1="310" x2="185" y2="320" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="225" y1="310" x2="210" y2="320" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="225" y1="310" x2="240" y2="320" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+                    
+                    <!-- Shine/Gloss on body -->
+                    <ellipse cx="180" cy="180" rx="25" ry="35" fill="rgba(255,255,255,0.1)" opacity="0.4"/>
+                </svg>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="decorations">
+                <div class="pumpkin">🎃</div>
+                <div class="pumpkin">🎃</div>
+            </div>
+
+            <!-- Cornucopia Section -->
+            <div class="cornucopia-section">
+                🌽 🥕 🍎 🌽 🍇 🥔 🍂 🌽 🎃 🍁
+            </div>
+
+            <!-- Candles -->
+            <div class="decorations" style="margin-top: 50px; gap: 80px;">
+                <div class="candle-group">🕯️</div>
+                <div class="candle-group">🕯️</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>"Gratitude turns what we have into enough."</p>
+            <div class="harvest-icons">🍁 🌾 🌽 🍂</div>
+        </footer>
+    </div>
+
+    <script>
+        // Create Falling Leaves
+        function createLeaves() {
+            const leavesContainer = document.getElementById('leavesContainer');
+            const leaves = ['🍂', '🍁', '🍃'];
+            
+            for (let i = 0; i < 20; i++) {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                leaf.style.animationDelay = Math.random() * 5 + 's';
+                leavesContainer.appendChild(leaf);
+            }
+        }
+
+        // Create Floating Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particlesContainer');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Parallax Effect on Scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const turkeyContainer = document.querySelector('.turkey-container');
+            if (turkeyContainer) {
+                turkeyContainer.style.transform = 'translateY(' + scrolled * 0.5 + 'px)';
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createLeaves();
+            createParticles();
+        });
+
+        // Restart leaves animation for continuous effect
+        setInterval(function() {
+            const leaves = document.querySelectorAll('.leaf');
+            leaves.forEach(leaf => {
+                if (leaf.getBoundingClientRect().top > window.innerHeight) {
+                    leaf.style.left = Math.random() * 100 + '%';
+                    leaf.style.top = '-50px';
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
